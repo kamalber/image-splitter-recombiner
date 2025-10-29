@@ -1,0 +1,910 @@
+/* ===================================
+   E-Commerce SaaS Design System
+   Modern, Professional, Conversion-Optimized
+   =================================== */
+
+/* CSS Variables for E-Commerce Theme */
+:root {
+  /* Primary Brand Colors - E-commerce Blue/Purple */
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+
+  /* Secondary Colors */
+  --secondary-gradient: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+  --accent-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+
+  /* Neutrals */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  /* E-commerce specific */
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --card-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --card-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+}
+
+/* ===================================
+   Global Styles & Reset
+   =================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, #f9fafb 0%, #e5e7eb 100%);
+  min-height: 100vh;
+  color: var(--gray-900);
+  line-height: 1.6;
+}
+
+/* ===================================
+   Main App Container
+   =================================== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+}
+
+/* ===================================
+   Modern E-Commerce Header
+   =================================== */
+.app-header {
+  background: white;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  border-bottom: 1px solid var(--gray-200);
+  position: relative;
+}
+
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-gradient);
+}
+
+.app-header h1 {
+  font-size: 2.75rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.app-description {
+  font-size: 1.125rem;
+  color: var(--gray-600);
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* ===================================
+   Main Content Area
+   =================================== */
+.app-main {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* ===================================
+   Modern Upload Section (Product-focused)
+   =================================== */
+.upload-section {
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow-lg);
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+}
+
+.upload-section:hover {
+  box-shadow: var(--card-shadow-xl);
+  transform: translateY(-2px);
+}
+
+.image-uploader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.upload-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.file-input {
+  display: none;
+}
+
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 3rem;
+  background: var(--primary-gradient);
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.file-label::before {
+  content: '📸';
+  font-size: 1.5rem;
+}
+
+.file-label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.file-label:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px 0 rgba(99, 102, 241, 0.5);
+}
+
+.file-label:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.file-label:active {
+  transform: translateY(-1px);
+}
+
+.file-info {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  text-align: center;
+  padding: 0.75rem 1.5rem;
+  background: var(--gray-50);
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+}
+
+.reset-button {
+  margin-top: 1rem;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.reset-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* ===================================
+   Error & Processing Messages
+   =================================== */
+.error-message {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 2px solid #fca5a5;
+  color: #991b1b;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.error-message::before {
+  content: '⚠️';
+  font-size: 1.5rem;
+}
+
+.processing-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow-lg);
+  margin-bottom: 2rem;
+  border: 2px solid var(--primary-light);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--gray-200);
+  border-top: 4px solid var(--primary-dark);
+  border-radius: 50%;
+  animation: spin 0.8s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.processing-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  text-align: center;
+}
+
+/* ===================================
+   Product Card Style - Original Image
+   =================================== */
+.original-image-section {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow-lg);
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+}
+
+.original-image-section:hover {
+  box-shadow: var(--card-shadow-xl);
+}
+
+.original-image-section h2 {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.original-image-section h2::before {
+  content: '🖼️';
+  -webkit-text-fill-color: initial;
+}
+
+.original-image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  background: var(--gray-50);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 2px dashed var(--gray-300);
+  overflow: hidden;
+}
+
+.original-image-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 48%, var(--gray-200) 49%, var(--gray-200) 51%, transparent 52%);
+  background-size: 20px 20px;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.original-image {
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.original-image:hover {
+  transform: scale(1.02);
+}
+
+.image-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: var(--gray-50);
+  border-radius: 10px;
+  border: 1px solid var(--gray-200);
+}
+
+.image-info span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gray-700);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.separator {
+  color: var(--gray-300);
+}
+
+/* ===================================
+   Product Grid - Image Parts (E-commerce Cards)
+   =================================== */
+.image-parts-section {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow-lg);
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--gray-200);
+}
+
+.image-parts-section h2 {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.image-parts-section h2::before {
+  content: '✂️';
+  -webkit-text-fill-color: initial;
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+/* E-Commerce Product Card Style */
+.image-part-display {
+  background: white;
+  border: 2px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  position: relative;
+}
+
+.image-part-display::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.image-part-display:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--card-shadow-xl);
+  border-color: var(--primary-light);
+}
+
+.image-part-display:hover::before {
+  transform: scaleX(1);
+}
+
+.part-header {
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, var(--gray-50) 0%, white 100%);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.part-header h3 {
+  background: var(--secondary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.part-image-container {
+  background: var(--gray-50);
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  position: relative;
+}
+
+.part-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.image-part-display:hover .part-image {
+  transform: scale(1.05);
+}
+
+.part-metadata {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: white;
+}
+
+.metadata-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.metadata-label {
+  font-weight: 600;
+  color: var(--gray-700);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.metadata-value {
+  color: var(--gray-600);
+  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  background: var(--gray-50);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--gray-200);
+}
+
+.blob-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+  transition: background 0.2s ease;
+}
+
+.blob-url:hover {
+  background: var(--gray-100);
+}
+
+/* Full blob URL display */
+.metadata-row-full {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.blob-url-display {
+  padding: 0.625rem 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--gray-700);
+  background: var(--gray-50);
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  cursor: text;
+  transition: all 0.2s ease;
+  word-break: break-all;
+  user-select: all;
+}
+
+.blob-url-display:hover {
+  background: white;
+  border-color: var(--primary-light);
+}
+
+.blob-url-display:active {
+  background: var(--gray-100);
+  border-color: var(--primary-dark);
+}
+
+/* ===================================
+   Success Section - Premium Style
+   =================================== */
+.recombined-image-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow-xl);
+  margin-bottom: 2.5rem;
+  border: 3px solid var(--accent-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.recombined-image-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.recombined-image-section h2 {
+  color: var(--accent-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.recombined-image-section h2::before {
+  content: '✨';
+  font-size: 2rem;
+}
+
+.recombined-image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+.recombined-image {
+  max-width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  animation: fadeInScale 0.6s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.recombined-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.success-message {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #166534;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  border: 2px solid var(--accent-color);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.success-message::before {
+  content: '✓';
+  width: 28px;
+  height: 28px;
+  background: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+/* ===================================
+   Success Banner - Celebration
+   =================================== */
+.success-banner {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #059669 100%);
+  color: white;
+  padding: 1.75rem 2.5rem;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.25rem;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+  margin-bottom: 2rem;
+  animation: slideInDown 0.5s ease-out, glow 2s ease-in-out infinite;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.success-banner span[aria-label] {
+  margin-right: 0.75rem;
+  font-size: 1.75rem;
+  display: inline-block;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 8px 32px rgba(16, 185, 129, 0.6); }
+}
+
+/* ===================================
+   Footer - E-Commerce Professional
+   =================================== */
+.app-footer {
+  background: white;
+  padding: 2rem;
+  text-align: center;
+  color: var(--gray-600);
+  border-top: 1px solid var(--gray-200);
+  font-size: 0.9375rem;
+}
+
+.app-footer p {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ===================================
+   Accessibility & Focus States
+   =================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* ===================================
+   Responsive Design - Mobile First
+   =================================== */
+@media (max-width: 1024px) {
+  .parts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .app-description {
+    font-size: 1rem;
+  }
+
+  .app-main {
+    padding: 2rem 1rem;
+  }
+
+  .parts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-section,
+  .original-image-section,
+  .image-parts-section,
+  .recombined-image-section {
+    padding: 1.75rem;
+  }
+
+  .original-image,
+  .recombined-image {
+    max-height: 350px;
+  }
+
+  .metadata-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 1.75rem 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .file-label {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  .upload-section,
+  .original-image-section,
+  .image-parts-section,
+  .recombined-image-section {
+    padding: 1.25rem;
+  }
+
+  .success-banner {
+    padding: 1.25rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .image-info {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* ===================================
+   Loading & Animation Utilities
+   =================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* ===================================
+   Print Styles
+   =================================== */
+@media print {
+  .app-header,
+  .app-footer,
+  .upload-section,
+  .reset-button,
+  .processing-indicator {
+    display: none;
+  }
+
+  .original-image-section,
+  .image-parts-section,
+  .recombined-image-section {
+    box-shadow: none;
+    border: 1px solid #000;
+    break-inside: avoid;
+  }
+}
